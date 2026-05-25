@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KICK Help Centre — Glossary Adapter</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --panel: #161a22;
+    --panel-2: #1c2230;
+    --border: #2a3142;
+    --text: #e8ecf1;
+    --muted: #9aa4b2;
+    --accent: #53fc18;
+    --accent-hover: #44d614;
+    --accent-text: #0f1115;
+    --danger: #ff5c5c;
+    --success: #53fc18;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 24px 64px;
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 20px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo {
+    background: var(--accent);
+    color: var(--accent-text);
+    font-weight: 900;
+    letter-spacing: 1px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 14px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 2px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  @media (max-width: 880px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    gap: 8px;
+  }
+
+  .panel-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  textarea {
+    width: 100%;
+    min-height: 360px;
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 14px;
+    line-height: 1.55;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.15s ease;
+  }
+
+  textarea:focus { border-color: var(--accent); }
+
+  .actions {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  button {
+    background: var(--accent);
+    color: var(--accent-text);
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.05s ease;
+    letter-spacing: 0.3px;
+  }
+
+  button:hover { background: var(--accent-hover); }
+  button:active { transform: translateY(1px); }
+
+  button.secondary {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  button.secondary:hover {
+    background: var(--panel-2);
+    border-color: var(--accent);
+  }
+
+  button.small {
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  button.danger {
+    background: transparent;
+    color: var(--danger);
+    border: 1px solid var(--border);
+  }
+
+  button.danger:hover {
+    border-color: var(--danger);
+    background: rgba(255, 92, 92, 0.08);
+  }
+
+  .changes {
+    margin-top: 24px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+  }
+
+  .changes h2 {
+    margin: 0 0 12px;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .change-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .change-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 13px;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  }
+
+  .change-from { color: var(--danger); text-decoration: line-through; }
+  .arrow { color: var(--muted); }
+  .change-to { color: var(--success); font-weight: 600; }
+
+  .change-count {
+    margin-left: auto;
+    background: var(--bg);
+    color: var(--muted);
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+  }
+
+  .empty {
+    color: var(--muted);
+    font-size: 13px;
+    font-style: italic;
+    padding: 8px 4px;
+  }
+
+  /* Glossary manager */
+  .glossary-section {
+    margin-top: 24px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .glossary-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    cursor: pointer;
+    user-select: none;
+    background: var(--panel);
+    transition: background 0.15s ease;
+  }
+
+  .glossary-toggle:hover { background: var(--panel-2); }
+
+  .glossary-toggle h2 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .chevron {
+    color: var(--muted);
+    transition: transform 0.2s ease;
+  }
+
+  .glossary-section.open .chevron { transform: rotate(180deg); }
+
+  .glossary-body {
+    display: none;
+    padding: 0 16px 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  .glossary-section.open .glossary-body { display: block; }
+
+  .glossary-hint {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 12px 0 16px;
+    line-height: 1.5;
+  }
+
+  .rules-table {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .rule-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+
+  .rule-row input {
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 6px 10px;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 13px;
+    outline: none;
+    width: 100%;
+  }
+
+  .rule-row input:focus { border-color: var(--accent); }
+
+  .rule-row .rule-arrow {
+    color: var(--muted);
+    font-family: ui-monospace, monospace;
+    padding: 0 4px;
+  }
+
+  .add-rule {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    background: var(--bg);
+    border: 1px dashed var(--border);
+    border-radius: 6px;
+    margin-bottom: 12px;
+  }
+
+  .add-rule input {
+    background: var(--panel-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 6px 10px;
+    font-family: ui-monospace, monospace;
+    font-size: 13px;
+    outline: none;
+    width: 100%;
+  }
+
+  .add-rule input:focus { border-color: var(--accent); }
+
+  .glossary-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--border);
+    padding-top: 14px;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent);
+    color: var(--accent-text);
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 100;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-4px);
+  }
+
+  .footer-note {
+    margin-top: 24px;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">KICK</div>
+        <div>
+          <h1>Help Centre Glossary Adapter</h1>
+          <div class="subtitle">Internal tool — apply voice, tone &amp; glossary to articles</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Original Article</div>
+        </div>
+        <textarea id="input" placeholder="Paste the Help Centre article here..."></textarea>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Adapted Article</div>
+          <button id="copyBtn" class="secondary small">Copy Output</button>
+        </div>
+        <textarea id="output" placeholder="Adapted article will appear here..." readonly></textarea>
+      </section>
+    </div>
+
+    <div class="actions">
+      <button id="applyBtn">Apply Glossary</button>
+      <button id="clearBtn" class="secondary">Clear</button>
+    </div>
+
+    <section class="changes">
+      <h2>Glossary Changes Applied</h2>
+      <div id="changeList" class="change-list">
+        <div class="empty">No changes yet. Paste an article and click "Apply Glossary".</div>
+      </div>
+    </section>
+
+    <section class="glossary-section" id="glossarySection">
+      <div class="glossary-toggle" id="glossaryToggle">
+        <h2>Manage Glossary <span id="ruleCount" style="color: var(--muted); font-weight: 400; text-transform: none; letter-spacing: 0;"></span></h2>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="glossary-body">
+        <div class="glossary-hint">
+          Rules are case-sensitive and match whole words only. Longer phrases are auto-prioritised, so "Live Stream" runs before "Kick", and "Kicks" runs before "Kick". Changes save automatically to this browser.
+        </div>
+
+        <div id="rulesTable" class="rules-table"></div>
+
+        <div class="add-rule">
+          <input type="text" id="newFrom" placeholder="From (e.g. streamer)" />
+          <span class="rule-arrow">→</span>
+          <input type="text" id="newTo" placeholder="To (e.g. creator)" />
+          <button id="addRuleBtn" class="small">Add Rule</button>
+        </div>
+
+        <div class="glossary-actions">
+          <button id="resetBtn" class="secondary small">Reset to Defaults</button>
+          <button id="exportBtn" class="secondary small">Export JSON</button>
+          <button id="importBtn" class="secondary small">Import JSON</button>
+          <input type="file" id="importFile" accept="application/json" style="display:none" />
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-note">KICK internal tool · Static — runs entirely in your browser</div>
+  </div>
+
+  <div id="toast" class="toast">Copied to clipboard</div>
+
+<script>
+  // ============================================================
+  // DEFAULT GLOSSARY
+  // Edit here only to change shipped defaults; users can also edit
+  // rules in the UI and changes persist in localStorage.
+  // ============================================================
+  const DEFAULT_GLOSSARY = [
+    { from: "Live Stream",  to: "Livestream"  },
+    { from: "live stream",  to: "livestream"  },
+    { from: "Kicks",        to: "KICKs"       },
+    { from: "kicks",        to: "KICKs"       },
+    { from: "Kick",         to: "KICK"        },
+    { from: "kick",         to: "KICK"        },
+    { from: "Streamer",     to: "Creator"     },
+    { from: "streamer",     to: "creator"     },
+    { from: "Viewer",       to: "Viewer"      },
+    { from: "viewers",      to: "viewers"     },
+    { from: "gifts",        to: "Gifts"       },
+    { from: "drops",        to: "Drops"       },
+  ];
+
+  const STORAGE_KEY = "kick_glossary_v1";
+
+  // State: current working glossary
+  let glossary = loadGlossary();
+
+  function loadGlossary() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return [...DEFAULT_GLOSSARY];
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return [...DEFAULT_GLOSSARY];
+      return parsed.filter(r => r && typeof r.from === "string" && typeof r.to === "string");
+    } catch (e) {
+      return [...DEFAULT_GLOSSARY];
+    }
+  }
+
+  function saveGlossary() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(glossary));
+  }
+
+  // Sort rules so longer "from" strings are applied first.
+  // This automatically handles "Live Stream" before "Kick"
+  // and "Kicks" before "Kick" without manual ordering.
+  function sortedRules() {
+    return [...glossary].sort((a, b) => b.from.length - a.from.length);
+  }
+
+  function escapeRegex(str) {
+    return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  function applyGlossary(text) {
+    const changes = {};
+    let working = text;
+    const placeholders = [];
+
+    sortedRules().forEach((rule) => {
+      if (!rule.from) return;
+      const escaped = escapeRegex(rule.from);
+      const pattern = new RegExp("\\b" + escaped + "\\b", "g");
+
+      let count = 0;
+      working = working.replace(pattern, () => {
+        count++;
+        const token = "  PH" + placeholders.length + "  ";
+        placeholders.push(rule.to);
+        return token;
+      });
+
+      if (count > 0) {
+        const key = rule.from + " → " + rule.to;
+        changes[key] = (changes[key] || 0) + count;
+      }
+    });
+
+    working = working.replace(/  PH(\d+)  /g, (_, n) => placeholders[Number(n)]);
+    return { output: working, changes };
+  }
+
+  function renderChanges(changes) {
+    const list = document.getElementById("changeList");
+    list.innerHTML = "";
+
+    const meaningful = Object.entries(changes).filter(([key]) => {
+      const [from, to] = key.split(" → ");
+      return from !== to;
+    });
+
+    if (meaningful.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent = "No glossary terms required changes.";
+      list.appendChild(empty);
+      return;
+    }
+
+    meaningful
+      .sort((a, b) => b[1] - a[1])
+      .forEach(([key, count]) => {
+        const [from, to] = key.split(" → ");
+        const item = document.createElement("div");
+        item.className = "change-item";
+        item.innerHTML =
+          '<span class="change-from"></span>' +
+          '<span class="arrow">→</span>' +
+          '<span class="change-to"></span>' +
+          '<span class="change-count"></span>';
+        item.querySelector(".change-from").textContent = from;
+        item.querySelector(".change-to").textContent = to;
+        item.querySelector(".change-count").textContent = count + "× " + (count === 1 ? "change" : "changes");
+        list.appendChild(item);
+      });
+  }
+
+  function renderRules() {
+    const table = document.getElementById("rulesTable");
+    const count = document.getElementById("ruleCount");
+    count.textContent = "(" + glossary.length + " rule" + (glossary.length === 1 ? "" : "s") + ")";
+    table.innerHTML = "";
+
+    if (glossary.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent = "No rules yet. Add one below.";
+      table.appendChild(empty);
+      return;
+    }
+
+    glossary.forEach((rule, idx) => {
+      const row = document.createElement("div");
+      row.className = "rule-row";
+
+      const fromInput = document.createElement("input");
+      fromInput.type = "text";
+      fromInput.value = rule.from;
+      fromInput.placeholder = "From";
+      fromInput.addEventListener("input", (e) => {
+        glossary[idx].from = e.target.value;
+        saveGlossary();
+      });
+
+      const arrow = document.createElement("span");
+      arrow.className = "rule-arrow";
+      arrow.textContent = "→";
+
+      const toInput = document.createElement("input");
+      toInput.type = "text";
+      toInput.value = rule.to;
+      toInput.placeholder = "To";
+      toInput.addEventListener("input", (e) => {
+        glossary[idx].to = e.target.value;
+        saveGlossary();
+      });
+
+      const delBtn = document.createElement("button");
+      delBtn.className = "danger small";
+      delBtn.textContent = "Delete";
+      delBtn.addEventListener("click", () => {
+        glossary.splice(idx, 1);
+        saveGlossary();
+        renderRules();
+      });
+
+      row.appendChild(fromInput);
+      row.appendChild(arrow);
+      row.appendChild(toInput);
+      row.appendChild(delBtn);
+      table.appendChild(row);
+    });
+  }
+
+  function showToast(message) {
+    const toast = document.getElementById("toast");
+    toast.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => toast.classList.remove("show"), 1600);
+  }
+
+  // ---------- Event wiring ----------
+
+  document.getElementById("applyBtn").addEventListener("click", () => {
+    const input = document.getElementById("input").value;
+    const { output, changes } = applyGlossary(input);
+    document.getElementById("output").value = output;
+    renderChanges(changes);
+  });
+
+  document.getElementById("copyBtn").addEventListener("click", async () => {
+    const output = document.getElementById("output").value;
+    if (!output) { showToast("Nothing to copy"); return; }
+    try {
+      await navigator.clipboard.writeText(output);
+      showToast("Copied to clipboard");
+    } catch (e) {
+      const ta = document.getElementById("output");
+      ta.select();
+      document.execCommand("copy");
+      showToast("Copied to clipboard");
+    }
+  });
+
+  document.getElementById("clearBtn").addEventListener("click", () => {
+    document.getElementById("input").value = "";
+    document.getElementById("output").value = "";
+    document.getElementById("changeList").innerHTML =
+      '<div class="empty">No changes yet. Paste an article and click "Apply Glossary".</div>';
+  });
+
+  // Glossary manager toggle
+  document.getElementById("glossaryToggle").addEventListener("click", () => {
+    document.getElementById("glossarySection").classList.toggle("open");
+  });
+
+  // Add new rule
+  document.getElementById("addRuleBtn").addEventListener("click", () => {
+    const from = document.getElementById("newFrom").value.trim();
+    const to = document.getElementById("newTo").value;
+    if (!from) { showToast("\"From\" is required"); return; }
+    glossary.push({ from, to });
+    saveGlossary();
+    renderRules();
+    document.getElementById("newFrom").value = "";
+    document.getElementById("newTo").value = "";
+    showToast("Rule added");
+  });
+
+  // Allow Enter to add rule
+  ["newFrom", "newTo"].forEach(id => {
+    document.getElementById(id).addEventListener("keydown", (e) => {
+      if (e.key === "Enter") document.getElementById("addRuleBtn").click();
+    });
+  });
+
+  // Reset to defaults
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    if (!confirm("Reset all rules to the original defaults? This will overwrite your current glossary.")) return;
+    glossary = [...DEFAULT_GLOSSARY];
+    saveGlossary();
+    renderRules();
+    showToast("Glossary reset to defaults");
+  });
+
+  // Export JSON
+  document.getElementById("exportBtn").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(glossary, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "kick-glossary.json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast("Glossary exported");
+  });
+
+  // Import JSON
+  document.getElementById("importBtn").addEventListener("click", () => {
+    document.getElementById("importFile").click();
+  });
+
+  document.getElementById("importFile").addEventListener("change", (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      try {
+        const parsed = JSON.parse(ev.target.result);
+        if (!Array.isArray(parsed)) throw new Error("Not an array");
+        const cleaned = parsed.filter(r => r && typeof r.from === "string" && typeof r.to === "string");
+        if (cleaned.length === 0) throw new Error("No valid rules");
+        glossary = cleaned;
+        saveGlossary();
+        renderRules();
+        showToast("Imported " + cleaned.length + " rules");
+      } catch (err) {
+        showToast("Invalid JSON file");
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = "";
+  });
+
+  // Initial render
+  renderRules();
+</script>
+</body>
+</html>
